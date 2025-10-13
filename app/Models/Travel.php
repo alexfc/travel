@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Travel extends Model
 {
@@ -11,6 +13,7 @@ class Travel extends Model
 
     public $table = 'travels';
     protected $fillable = [
+        'name',
         'latitude',
         'longitude',
         'cost',
@@ -21,17 +24,17 @@ class Travel extends Model
         'user_id',
     ];
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function culturalHeritageSites()
+    public function culturalHeritageSites(): HasMany
     {
         return $this->hasMany(CulturalHeritageSite::class);
     }
 
-    public function placesToVisit()
+    public function placesToVisit(): HasMany
     {
         return $this->hasMany(PlaceToVisit::class);
     }

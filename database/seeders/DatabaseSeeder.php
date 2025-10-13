@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\CulturalHeritageSite;
+use App\Models\PlaceToVisit;
+use App\Models\Travel;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,7 +16,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        Schema::disableForeignKeyConstraints();
+
+        User::truncate();
+        Travel::truncate();
+        PlaceToVisit::truncate();
+        CulturalHeritageSite::truncate();
+
+        Schema::enableForeignKeyConstraints();
+
+        Travel::factory(30)->create();
 
         User::factory()->create([
             'name' => 'Test User',

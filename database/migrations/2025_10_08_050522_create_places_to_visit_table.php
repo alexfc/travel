@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('places_to_visit', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('travel_id')->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('travel_id');
+            $table->foreign('travel_id')->on('travels')->references('id')->onDelete('cascade');
             $table->string('name');
             $table->text('description')->nullable();
             $table->timestamps();
